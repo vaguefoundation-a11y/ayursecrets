@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurSecrets | Premium Vedic K-Beauty</title>
+    
+    <!-- Fonts: Using Inter for that clean, Apple-like sans-serif look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#000000',
+                            surface: '#111111',
+                            glass: 'rgba(25, 25, 25, 0.4)',
+                        },
+                        accent: {
+                            gold: '#D4AF37',
+                            glow: 'rgba(212, 175, 55, 0.5)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Apple-style Glassmorphism Utilities */
+        body {
+            background-color: #000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-panel {
+            background: rgba(30, 30, 32, 0.45);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-panel-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-panel-hover:hover {
+            background: rgba(45, 45, 48, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Ambient glowing orbs in background */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Hero Slider */
+        .hero-slide {
+            transition: opacity 1.5s ease-in-out, transform 2s ease-out;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 10;
+        }
+        .hero-slide.inactive {
+            opacity: 0;
+            transform: scale(1.05);
+            z-index: 0;
+        }
+
+        /* FAQ */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.4s ease-out, padding 0.4s ease;
+            opacity: 0;
+        }
+        .faq-answer.open {
+            max-height: 400px;
+            opacity: 1;
+            padding-bottom: 1.25rem;
+        }
+        .faq-icon {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .faq-button[aria-expanded="true"] .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Typography accents */
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-white/20 selection:text-white">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden bg-black">
+        <div class="ambient-glow w-[50vw] h-[50vw] top-[-20%] left-[-10%] bg-indigo-900/30 animate-pulse-slow"></div>
+        <div class="ambient-glow w-[40vw] h-[40vw] bottom-[-10%] right-[-10%] bg-emerald-900/20" style="animation: pulse 10s infinite reverse;"></div>
+        <div class="ambient-glow w-[30vw] h-[30vw] top-[40%] left-[50%] bg-amber-900/10"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-500">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button type="button" class="text-white/80 hover:text-white focus:outline-none" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center justify-center flex-1 md:flex-none md:justify-start">
+                    <a href="#" class="text-2xl md:text-3xl font-bold text-white tracking-tight flex items-center gap-1">
+                        Ayur<span class="text-white/50 font-light">Secrets</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#philosophy" class="text-sm font-medium text-white/70 hover:text-white transition-colors tracking-wide">Philosophy</a>
+                    <a href="#products" class="text-sm font-medium text-white/70 hover:text-white transition-colors tracking-wide">Collection</a>
+                    <a href="#testimonials" class="text-sm font-medium text-white/70 hover:text-white transition-colors tracking-wide">Reviews</a>
+                    <a href="#faq" class="text-sm font-medium text-white/70 hover:text-white transition-colors tracking-wide">FAQ</a>
+                </nav>
+
+                <!-- Icons (Cart/User) -->
+                <div class="flex items-center space-x-6">
+                    <button class="text-white/80 hover:text-white transition-colors hidden sm:block">
+                        <i class="far fa-user text-lg"></i>
+                    </button>
+                    <button class="text-white/80 hover:text-white transition-colors relative">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span class="absolute -top-2 -right-2 bg-white text-black text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-white/10 absolute left-0 top-full w-full backdrop-blur-3xl shadow-2xl">
+            <div class="px-4 pt-4 pb-8 space-y-2">
+                <a href="#philosophy" class="block px-4 py-3 text-base font-medium text-white/90 bg-white/5 hover:bg-white/10 rounded-xl transition-colors" onclick="toggleMobileMenu()">Philosophy</a>
+                <a href="#products" class="block px-4 py-3 text-base font-medium text-white/90 bg-white/5 hover:bg-white/10 rounded-xl transition-colors" onclick="toggleMobileMenu()">Collection</a>
+                <a href="#testimonials" class="block px-4 py-3 text-base font-medium text-white/90 bg-white/5 hover:bg-white/10 rounded-xl transition-colors" onclick="toggleMobileMenu()">Reviews</a>
+                <a href="#faq" class="block px-4 py-3 text-base font-medium text-white/90 bg-white/5 hover:bg-white/10 rounded-xl transition-colors" onclick="toggleMobileMenu()">FAQ</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- Hero Slider Section -->
+        <section class="relative w-full h-[85vh] sm:h-[95vh] overflow-hidden" id="hero">
+            
+            <!-- Slide 1 -->
+            <div class="hero-slide active absolute inset-0 w-full h-full">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Glowing Skin Model" class="absolute inset-0 w-full h-full object-cover object-top" />
+                <div class="absolute inset-0 z-20 flex flex-col justify-end items-center text-center pb-24 md:pb-32 px-4">
+                    <div class="glass-panel p-6 md:p-12 rounded-3xl max-w-4xl w-[95%] md:w-auto mx-auto backdrop-blur-xl border border-white/20">
+                        <span class="text-white/60 font-semibold tracking-[0.2em] uppercase text-[10px] md:text-xs mb-3 md:mb-4 block animate-slide-up">Ayurveda Meets K-Beauty</span>
+                        <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-3 md:mb-4 tracking-tight animate-slide-up" style="animation-delay: 0.2s;">The Wisdom of Vedas.<br><span class="text-white/70 font-light">The Glow of Seoul.</span></h1>
+                        <p class="text-sm md:text-lg text-white/70 mb-6 md:mb-8 max-w-2xl mx-auto font-light animate-slide-up" style="animation-delay: 0.4s;">Unveiling AyurSecrets. Ancient Indian botanical healing converging with advanced Korean skin barrier science.</p>
+                        <a href="#products" class="inline-block bg-white text-black hover:bg-gray-200 font-medium px-6 py-3 md:px-8 md:py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.15)] animate-slide-up text-sm md:text-base" style="animation-delay: 0.6s;">Shop The Collection</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide inactive absolute inset-0 w-full h-full">
+                <div class="absolute inset-0 bg-black/50 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Botanical Ingredients" class="absolute inset-0 w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 z-20 flex flex-col justify-center items-start text-left px-4 sm:px-12 md:px-24 lg:px-32">
+                    <div class="max-w-2xl mt-12 md:mt-0">
+                        <span class="bg-white/10 text-white border border-white/20 px-3 py-1.5 md:px-4 rounded-full font-semibold tracking-widest uppercase text-[10px] md:text-xs mb-4 md:mb-6 inline-block">Pure & Potent</span>
+                        <h1 class="text-4xl sm:text-5xl md:text-7xl text-white font-bold mb-4 md:mb-6 tracking-tight">Saffron & CICA <br><span class="text-white/60 font-light">In Harmony</span></h1>
+                        <p class="text-sm md:text-lg text-white/70 mb-8 md:mb-10 font-light leading-relaxed">Experience the synergy of precious Kashmiri Saffron and K-Beauty's miracle herb, Centella Asiatica, for flawless, calm skin.</p>
+                        <a href="#products" class="inline-block bg-transparent border border-white/40 text-white hover:bg-white hover:text-black backdrop-blur-md font-medium px-6 py-3 md:px-8 md:py-4 rounded-full transition-all duration-300 text-sm md:text-base">Discover Ingredients</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-slide inactive absolute inset-0 w-full h-full">
+                <div class="absolute inset-0 bg-black/60 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Moisturizer Texture" class="absolute inset-0 w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 z-20 flex flex-col justify-center items-end text-right px-4 sm:px-12 md:px-24 lg:px-32">
+                    <div class="glass-panel p-6 md:p-10 rounded-[2rem] max-w-xl backdrop-blur-2xl mt-12 md:mt-0">
+                        <span class="text-emerald-400 font-semibold tracking-widest uppercase text-[10px] md:text-xs mb-3 md:mb-4 block">Barrier Repair</span>
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl text-white font-bold mb-3 md:mb-4 tracking-tight">Ancient Healing,<br><span class="text-white/70 font-light">Glass Skin Finish.</span></h1>
+                        <p class="text-sm md:text-base text-white/70 mb-6 md:mb-8 font-light leading-relaxed">Lock in moisture with our unique blend of pure Desi Ghee extracts and advanced 5-Ceramide complexes.</p>
+                        <a href="#products" class="inline-flex items-center text-white font-medium hover:text-emerald-400 transition-colors group text-sm md:text-base">
+                            View SilkSkin Cream <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="hero-slide inactive absolute inset-0 w-full h-full">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/20 md:to-transparent z-10"></div>
+                <img src="https://images.unsplash.com/photo-1506477331477-33d5d8b3dc85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Sun on face" class="absolute inset-0 w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 z-20 flex flex-col justify-center items-start text-left px-4 sm:px-12 md:px-24 lg:px-32">
+                    <div class="max-w-xl mt-12 md:mt-0">
+                        <span class="text-amber-400 font-semibold tracking-widest uppercase text-[10px] md:text-xs mb-4 block">Daily Defense</span>
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl text-white font-bold mb-4 md:mb-6 tracking-tight">Shield Your<br>Radiance.</h1>
+                        <p class="text-sm md:text-lg text-white/80 mb-10 font-light border-l-2 border-amber-400 pl-4">Feather-light, broad-spectrum SPF infused with cooling Sandalwood. Zero white cast, pure protection.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="hero-slide inactive absolute inset-0 w-full h-full">
+                <div class="absolute inset-0 bg-black/50 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Water splash / Fresh face" class="absolute inset-0 w-full h-full object-cover object-center" />
+                <div class="absolute inset-0 z-20 flex flex-col justify-center items-center text-center px-4">
+                    <h1 class="text-4xl sm:text-5xl md:text-7xl text-white font-bold mb-4 md:mb-6 tracking-tight">Purify & <span class="text-white/50 font-light">Renew.</span></h1>
+                    <p class="text-sm md:text-lg text-white/90 mb-8 md:mb-10 max-w-xl font-light">Gentle, pH-balanced cleansing powered by purifying Neem and soothing Mugwort.</p>
+                    <a href="#products" class="inline-block bg-white/10 backdrop-blur-md border border-white/30 hover:bg-white hover:text-black text-white font-medium px-6 py-3 md:px-8 md:py-4 rounded-full transition-all duration-300 text-sm md:text-base">Explore Facewash</a>
+                </div>
+            </div>
+
+            <!-- Slider Controls -->
+            <div class="absolute bottom-6 md:bottom-8 left-0 right-0 z-30 flex justify-center space-x-2 md:space-x-4">
+                <button class="slider-dot w-6 md:w-12 h-1 rounded-full bg-white transition-all duration-300 shadow-[0_0_10px_rgba(255,255,255,0.5)]" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+                <button class="slider-dot w-6 md:w-12 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+                <button class="slider-dot w-6 md:w-12 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+                <button class="slider-dot w-6 md:w-12 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300" onclick="goToSlide(3)" aria-label="Slide 4"></button>
+                <button class="slider-dot w-6 md:w-12 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300" onclick="goToSlide(4)" aria-label="Slide 5"></button>
+            </div>
+            
+            <!-- Next/Prev Buttons -->
+            <button onclick="prevSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 z-30 hidden md:flex w-12 h-12 glass-panel hover:bg-white/20 text-white rounded-full items-center justify-center transition-all">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button onclick="nextSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 z-30 hidden md:flex w-12 h-12 glass-panel hover:bg-white/20 text-white rounded-full items-center justify-center transition-all">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section id="philosophy" class="py-16 md:py-32 relative z-10">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
+                    <div class="w-full md:w-1/2 relative group px-2 md:px-0 mt-6 md:mt-0">
+                        <!-- Glass frame behind image -->
+                        <div class="absolute -inset-2 md:-inset-4 glass-panel rounded-[2rem] transform -rotate-3 transition-transform duration-500 group-hover:rotate-0"></div>
+                        <img src="https://images.unsplash.com/photo-1596755389378-c11ddeee8eb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Natural Skincare" loading="lazy" class="relative z-10 w-full h-[300px] sm:h-[400px] md:h-[500px] rounded-[2rem] object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" />
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <div class="glass-panel p-6 md:p-10 rounded-3xl relative overflow-hidden">
+                            <!-- Subtle internal glow -->
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                            
+                            <h4 class="text-white/50 font-semibold tracking-[0.2em] uppercase text-xs mb-4">Our Philosophy</h4>
+                            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">Two Worlds.<br><span class="text-white/60 font-light">One Perfect Ritual.</span></h2>
+                            <p class="text-white/70 text-base mb-6 leading-relaxed font-light">
+                                For centuries, India’s <strong class="text-white font-medium">Vedic Ayurveda</strong> has understood the profound healing powers of earth’s botanicals—Turmeric, Sandalwood, Neem, and Saffron. Meanwhile, <strong class="text-white font-medium">Korean Beauty</strong> has revolutionized skincare with advanced delivery systems, focusing on skin barrier repair and intense hydration.
+                            </p>
+                            <p class="text-white/70 text-base mb-8 leading-relaxed font-light">
+                                At AyurSecrets, we extract the pure essence of Ayurvedic herbs and blend them into lightweight, highly absorbent K-beauty textures. Ancient efficacy meets modern elegance.
+                            </p>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-4">
+                                        <i class="fas fa-leaf text-white/80"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-white/90">100% Vegan & Cruelty-Free</span>
+                                </div>
+                                <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-center">
+                                    <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center mr-4">
+                                        <i class="fas fa-vial text-white/80"></i>
+                                    </div>
+                                    <span class="text-sm font-medium text-white/90">Clinically Tested</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="py-24 relative z-10">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h4 class="text-white/50 font-semibold tracking-[0.2em] uppercase text-xs mb-4">The Signature Collection</h4>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">Ancient Roots. <span class="text-white/60 font-light">Modern Science.</span></h2>
+                    <p class="text-white/70 text-lg font-light">Our core trio designed to cleanse, protect, and illuminate. Formulated for the Indian climate with K-Beauty elegance.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+                    
+                    <!-- Product 1: Facewash -->
+                    <div class="glass-panel glass-panel-hover rounded-3xl overflow-hidden flex flex-col h-full relative group">
+                        <div class="relative h-72 w-full overflow-hidden bg-white/5 flex items-center justify-center p-6 border-b border-white/10">
+                            <!-- Placeholder image with dark overlay blend -->
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="VedaGlow Purifying Cleanser" loading="lazy" class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" />
+                            <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold px-3 py-1.5 rounded-full shadow-lg z-20 uppercase tracking-widest">
+                                Bestseller
+                            </div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="mb-4 flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white mb-1 tracking-tight">VedaGlow</h3>
+                                    <h4 class="text-xs text-white/50 uppercase tracking-[0.15em]">Purifying Cleanser</h4>
+                                </div>
+                                <span class="text-lg font-medium text-white/90">₹699</span>
+                            </div>
+                            <p class="text-white/60 text-sm mb-6 flex-grow font-light leading-relaxed">A gentle, low-pH gel cleanser that washes away impurities without stripping the skin's natural moisture barrier.</p>
+                            
+                            <div class="bg-black/40 border border-white/5 p-4 rounded-2xl mb-6">
+                                <h5 class="text-[10px] font-semibold text-white/50 uppercase tracking-widest mb-2">Key Actives</h5>
+                                <p class="text-sm text-white/80"><span class="text-white font-medium">Neem</span> (Purifies) + <span class="text-white font-medium">Mugwort</span> (Calms)</p>
+                            </div>
+
+                            <ul class="text-sm text-white/60 space-y-3 mb-8 font-light">
+                                <li class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-white/40 mr-3"></div> Unclogs pores gently</li>
+                                <li class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-white/40 mr-3"></div> Maintains healthy skin barrier</li>
+                                <li class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-white/40 mr-3"></div> Non-drying, bouncy finish</li>
+                            </ul>
+                            
+                            <button class="w-full bg-white text-black hover:bg-gray-200 font-medium py-3.5 rounded-full transition-all duration-300 flex justify-center items-center mt-auto shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 2: Moisturizer -->
+                    <div class="glass-panel glass-panel-hover rounded-3xl overflow-hidden flex flex-col h-full relative group transform md:-translate-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-white/20">
+                        <!-- Internal glow specific to this card -->
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl z-0 pointer-events-none"></div>
+                        
+                        <div class="relative h-72 w-full overflow-hidden bg-white/5 flex items-center justify-center p-6 border-b border-white/10 z-10">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1617897903246-719242758050?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="SilkSkin Barrier Cream" loading="lazy" class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" />
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow z-10">
+                            <div class="mb-4 flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white mb-1 tracking-tight">SilkSkin</h3>
+                                    <h4 class="text-xs text-white/50 uppercase tracking-[0.15em]">Barrier Repair Cream</h4>
+                                </div>
+                                <span class="text-lg font-medium text-white/90">₹999</span>
+                            </div>
+                            <p class="text-white/60 text-sm mb-6 flex-grow font-light leading-relaxed">A cloud-like, whipped cream that melts into the skin, delivering 48-hour hydration for that coveted glass-skin look.</p>
+                            
+                            <div class="bg-black/40 border border-white/5 p-4 rounded-2xl mb-6">
+                                <h5 class="text-[10px] font-semibold text-white/50 uppercase tracking-widest mb-2">Key Actives</h5>
+                                <p class="text-sm text-white/80"><span class="text-white font-medium">Shatavari</span> (Renews) + <span class="text-white font-medium">Ceramides</span> (Repairs)</p>
+                            </div>
+
+                            <ul class="text-sm text-white/60 space-y-3 mb-8 font-light">
+                                <li class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-white/40 mr-3"></div> Locks in deep moisture</li>
+                                <li class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-white/40 mr-3"></div> Smooths fine lines</li>
+                                <li class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-white/40 mr-3"></div> Ultra-lightweight</li>
+                            </ul>
+                            
+                            <button class="w-full bg-white text-black hover:bg-gray-200 font-medium py-3.5 rounded-full transition-all duration-300 flex justify-center items-center mt-auto shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 3: Sunscreen -->
+                    <div class="glass-panel glass-panel-hover rounded-3xl overflow-hidden flex flex-col h-full relative group">
+                        <div class="relative h-72 w-full overflow-hidden bg-white/5 flex items-center justify-center p-6 border-b border-white/10">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="SunShield SPF 50" loading="lazy" class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" />
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="mb-4 flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white mb-1 tracking-tight">SunShield</h3>
+                                    <h4 class="text-xs text-white/50 uppercase tracking-[0.15em]">SPF 50 PA++++ Aqua Gel</h4>
+                                </div>
+                                <span class="text-lg font-medium text-white/90">₹849</span>
+                            </div>
+                            <p class="text-white/60 text-sm mb-6 flex-grow font-light leading-relaxed">An invisible, weightless armor for your skin. This cooling aqua-gel melts instantly to provide heavy-duty UV defense, leaving behind a radiant, glass-skin finish with absolutely zero stickiness or white cast.</p>
+                            
+                            <div class="bg-black/40 border border-white/5 p-4 rounded-2xl mb-6">
+                                <h5 class="text-[10px] font-semibold text-white/50 uppercase tracking-widest mb-2">Key Actives</h5>
+                                <p class="text-sm text-white/80"><span class="text-white font-medium">Sandalwood</span> (Cools) + <span class="text-white font-medium">Rice Water</span> (Brightens)</p>
+                            </div>
+
+                            <ul class="text-sm text-white/60 space-y-3 mb-8 font-light">
+                                <li class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-white/40 mr-3"></div> Zero white cast</li>
+                                <li class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-white/40 mr-3"></div> Broad-spectrum UVA/UVB</li>
+                                <li class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-white/40 mr-3"></div> Doubles as makeup primer</li>
+                            </ul>
+                            
+                            <button class="w-full bg-white text-black hover:bg-gray-200 font-medium py-3.5 rounded-full transition-all duration-300 flex justify-center items-center mt-auto shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 relative overflow-hidden z-10">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16">
+                    <h4 class="text-white/50 font-semibold tracking-[0.2em] uppercase text-xs mb-4">Customer Experience</h4>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">Real Results.<br><span class="text-white/60 font-light">Unfiltered Reviews.</span></h2>
+                </div>
+
+                <!-- Scrolling Testimonial Container -->
+                <div class="flex overflow-x-auto pb-12 space-x-6 snap-x snap-mandatory no-scrollbar px-4 touch-pan-x" style="scroll-padding-left: 2rem;">
+                    
+                    <!-- Testimonial 1 -->
+                    <div class="snap-center shrink-0 w-80 md:w-[420px] glass-panel p-8 rounded-3xl">
+                        <div class="flex text-white/80 text-sm mb-6 space-x-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-white/80 mb-8 font-light leading-relaxed text-[15px]">"The sleek packaging drew me in, but the science kept me. I've always loved K-beauty textures, but my skin missed potent herbs. AyurSecrets SilkSkin cream is literally the best of both worlds. Flawless glass skin!"</p>
+                        <div class="flex items-center mt-auto">
+                            <div class="w-10 h-10 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-white font-medium">A</div>
+                            <div class="ml-4">
+                                <h4 class="font-medium text-white text-sm">Ananya S.</h4>
+                                <p class="text-xs text-white/50">Verified Buyer • Mumbai</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="snap-center shrink-0 w-80 md:w-[420px] glass-panel p-8 rounded-3xl">
+                        <div class="flex text-white/80 text-sm mb-6 space-x-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-white/80 mb-8 font-light leading-relaxed text-[15px]">"The SunShield Sunscreen is a masterpiece for Indian summers! It doesn't melt off, leaves ZERO white cast on my dark skin, and the subtle sandalwood scent feels incredibly premium. Highly recommend."</p>
+                        <div class="flex items-center mt-auto">
+                            <div class="w-10 h-10 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-white font-medium">R</div>
+                            <div class="ml-4">
+                                <h4 class="font-medium text-white text-sm">Rhea M.</h4>
+                                <p class="text-xs text-white/50">Verified Buyer • Delhi</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="snap-center shrink-0 w-80 md:w-[420px] glass-panel p-8 rounded-3xl">
+                        <div class="flex text-white/80 text-sm mb-6 space-x-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-white/80 mb-8 font-light leading-relaxed text-[15px]">"I have highly reactive, acne-prone skin. The VedaGlow cleanser cleared my breakouts in 2 weeks. The Neem does the heavy lifting, but the K-beauty formulation ensures my barrier isn't stripped. Perfect balance."</p>
+                        <div class="flex items-center mt-auto">
+                            <div class="w-10 h-10 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-white font-medium">K</div>
+                            <div class="ml-4">
+                                <h4 class="font-medium text-white text-sm">Kavya T.</h4>
+                                <p class="text-xs text-white/50">Verified Buyer • Bangalore</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="snap-center shrink-0 w-80 md:w-[420px] glass-panel p-8 rounded-3xl">
+                        <div class="flex text-white/80 text-sm mb-6 space-x-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="text-white/80 mb-8 font-light leading-relaxed text-[15px]">"It feels like applying liquid silk. The blend of Ceramides with Ayurvedic roots is genius. My skin barrier is completely healed and my redness is gone. The dark glass packaging also looks stunning on my vanity."</p>
+                        <div class="flex items-center mt-auto">
+                            <div class="w-10 h-10 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-white font-medium">P</div>
+                            <div class="ml-4">
+                                <h4 class="font-medium text-white text-sm">Priya D.</h4>
+                                <p class="text-xs text-white/50">Verified Buyer • Pune</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="snap-center shrink-0 w-80 md:w-[420px] glass-panel p-8 rounded-3xl">
+                        <div class="flex text-white/80 text-sm mb-6 space-x-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-white/80 mb-8 font-light leading-relaxed text-[15px]">"I bought the whole trio. It's the only skincare routine I need now. The products layer beautifully together without pilling. AyurSecrets truly captured the glass-skin trend with ingredients I actually trust."</p>
+                        <div class="flex items-center mt-auto">
+                            <div class="w-10 h-10 bg-white/10 border border-white/20 rounded-full flex items-center justify-center text-white font-medium">N</div>
+                            <div class="ml-4">
+                                <h4 class="font-medium text-white text-sm">Neha V.</h4>
+                                <p class="text-xs text-white/50">Verified Buyer • Chennai</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- Drag instruction -->
+                <div class="flex items-center justify-center mt-2 opacity-50">
+                    <div class="w-12 h-[1px] bg-white mr-4"></div>
+                    <p class="text-xs tracking-widest uppercase font-medium">Swipe to explore</p>
+                    <div class="w-12 h-[1px] bg-white ml-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-24 relative z-10">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+                <div class="text-center mb-16">
+                    <h4 class="text-white/50 font-semibold tracking-[0.2em] uppercase text-xs mb-4">Knowledge Base</h4>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">Frequently Asked Questions</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden transition-colors hover:bg-white/[0.08]">
+                        <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
+                            <span class="font-medium text-white text-[15px]">How exactly do Ayurveda and K-Beauty work together?</span>
+                            <i class="fas fa-plus text-white/50 faq-icon text-sm"></i>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="text-white/60 font-light text-sm leading-relaxed pt-4 border-t border-white/10">Ayurveda focuses on holistic healing and potent herbal ingredients (like Neem, Turmeric, Sandalwood) that address root causes. K-Beauty excels in innovative delivery systems, lightweight textures, and barrier-repairing compounds (Ceramides). We extract Ayurvedic actives and formulate them using K-Beauty technology, delivering heavy-duty healing in feather-light products.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden transition-colors hover:bg-white/[0.08]">
+                        <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
+                            <span class="font-medium text-white text-[15px]">Are AyurSecrets products suitable for sensitive skin?</span>
+                            <i class="fas fa-plus text-white/50 faq-icon text-sm"></i>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="text-white/60 font-light text-sm leading-relaxed pt-4 border-t border-white/10">Yes. A core principle of K-Beauty is protecting the skin barrier. All our formulations are clinically tested, pH-balanced, and free from harsh sulfates, parabens, and artificial fragrances. Ingredients like Centella Asiatica (CICA) and Mugwort are specifically chosen to calm reactive skin.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden transition-colors hover:bg-white/[0.08]">
+                        <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
+                            <span class="font-medium text-white text-[15px]">Will the sunscreen leave a white cast on Indian skin tones?</span>
+                            <i class="fas fa-plus text-white/50 faq-icon text-sm"></i>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="text-white/60 font-light text-sm leading-relaxed pt-4 border-t border-white/10">Absolutely not. Our SunShield SPF 50 is formulated as a watery essence gel. It uses advanced, photo-stable UV filters that melt completely invisible into the skin, regardless of your skin tone. It leaves a radiant finish, not an ashy residue.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden transition-colors hover:bg-white/[0.08]">
+                        <button class="faq-button w-full text-left px-6 py-5 flex justify-between items-center focus:outline-none" aria-expanded="false" onclick="toggleFaq(this)">
+                            <span class="font-medium text-white text-[15px]">Are your products cruelty-free and vegan?</span>
+                            <i class="fas fa-plus text-white/50 faq-icon text-sm"></i>
+                        </button>
+                        <div class="faq-answer px-6">
+                            <p class="text-white/60 font-light text-sm leading-relaxed pt-4 border-t border-white/10">Yes, AyurSecrets is proudly 100% cruelty-free. While our Facewash and Sunscreen are completely vegan, our SilkSkin Barrier Cream contains ethically sourced, pure A2 Desi Ghee—a sacred Ayurvedic ingredient known for unparalleled skin-healing properties, hence it is vegetarian but not strictly vegan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white pt-20 pb-10 border-t border-white/10 relative z-10">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand Info -->
+                <div class="lg:col-span-1">
+                    <a href="#" class="text-2xl font-bold text-white tracking-tight flex items-center gap-1 mb-6">
+                        Ayur<span class="text-white/50 font-light">Secrets</span>
+                    </a>
+                    <p class="text-white/50 text-sm leading-relaxed mb-8 font-light">Efficacy meets elegance. The convergence of ancient Indian botanical healing and advanced Korean skin barrier science.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-all"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-all"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-sm mb-6 text-white tracking-widest uppercase">Collection</h4>
+                    <ul class="space-y-4 text-white/50 text-sm font-light">
+                        <li><a href="#products" class="hover:text-white transition-colors">VedaGlow Cleanser</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">SilkSkin Barrier Cream</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">SunShield SPF 50</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">The Complete Ritual Set</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support Links -->
+                <div>
+                    <h4 class="font-semibold text-sm mb-6 text-white tracking-widest uppercase">Support</h4>
+                    <ul class="space-y-4 text-white/50 text-sm font-light">
+                        <li><a href="#" class="hover:text-white transition-colors">Track Order</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-semibold text-sm mb-6 text-white tracking-widest uppercase">Join The Secret</h4>
+                    <p class="text-white/50 text-sm mb-6 font-light">Subscribe for exclusive access to new launches and skincare science.</p>
+                    <form class="flex flex-col space-y-3">
+                        <input type="email" placeholder="Email Address" class="bg-white/5 border border-white/10 focus:border-white/30 rounded-xl px-4 py-3 outline-none transition-all text-sm text-white placeholder-white/30 backdrop-blur-sm">
+                        <button type="button" class="bg-white text-black font-medium rounded-xl px-4 py-3 transition-colors text-sm hover:bg-gray-200">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-white/30 text-xs font-light">
+                <p>&copy; 2024 AyurSecrets. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- Hero Slider Logic ---
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function updateSlider(index) {
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                slide.classList.add('inactive');
+            });
+            dots.forEach(dot => {
+                dot.classList.remove('bg-white');
+                dot.classList.remove('shadow-[0_0_10px_rgba(255,255,255,0.5)]');
+                dot.classList.add('bg-white/30');
+            });
+
+            slides[index].classList.remove('inactive');
+            slides[index].classList.add('active');
+            dots[index].classList.remove('bg-white/30');
+            dots[index].classList.add('bg-white');
+            dots[index].classList.add('shadow-[0_0_10px_rgba(255,255,255,0.5)]');
+            
+            // Re-trigger animations
+            const activeContent = slides[index].querySelector('.z-20');
+            if(activeContent) {
+                const animatedElements = activeContent.querySelectorAll('.animate-slide-up');
+                animatedElements.forEach(el => {
+                    el.style.animation = 'none';
+                    el.offsetHeight; 
+                    el.style.animation = null; 
+                });
+            }
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider(currentSlide);
+            resetInterval();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlider(currentSlide);
+            resetInterval();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider(currentSlide);
+            resetInterval();
+        }
+
+        function startInterval() {
+            slideInterval = setInterval(nextSlide, 6000); // 6 seconds
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        startInterval();
+
+        // --- FAQ Accordion Logic ---
+        function toggleFaq(button) {
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            
+            // Close others
+            document.querySelectorAll('.faq-button').forEach(btn => {
+                if(btn !== button) {
+                    btn.setAttribute('aria-expanded', 'false');
+                    btn.nextElementSibling.classList.remove('open');
+                    btn.querySelector('.faq-icon').classList.remove('fa-minus');
+                    btn.querySelector('.faq-icon').classList.add('fa-plus');
+                }
+            });
+
+            // Toggle current
+            if (isExpanded) {
+                button.setAttribute('aria-expanded', 'false');
+                answer.classList.remove('open');
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+            } else {
+                button.setAttribute('aria-expanded', 'true');
+                answer.classList.add('open');
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+            }
+        }
+
+        // --- Nav Blur effect enhancement on scroll ---
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(5, 5, 5, 0.8)';
+                header.style.boxShadow = '0 10px 30px -10px rgba(0,0,0,0.5)';
+            } else {
+                header.style.background = 'rgba(10, 10, 10, 0.6)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
